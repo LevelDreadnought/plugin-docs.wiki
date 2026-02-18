@@ -98,7 +98,7 @@ end)
 
 # Console API
 
-Kyber allows Lua plugins to register and execute vanilla and Kyber console commands.
+Kyber allows Lua plugins to register and execute both vanilla and Kyber console commands.
 
 
 ## Register a Console Command
