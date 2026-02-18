@@ -1,4 +1,4 @@
-# Kyber Lua Plugin API
+# Kyber Plugin Lua Scripting Guide & API Reference
 
 This page documents the Lua API exposed to Kyber plugins.
 
