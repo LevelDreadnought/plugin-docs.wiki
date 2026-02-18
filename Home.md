@@ -1,6 +1,6 @@
 # Kyber Plugin Lua Scripting Guide & API Reference
 
-This page documents the Lua API exposed to Kyber plugins.
+This page documents the Lua API exposed to Kyber plugins. Not every feature listed here may be fully implemented yet, and many of them require running the latest ver/beta10 `Kyber.dll` module. This guide is still a **work in progress** and will be updated frequently to give more examples and increase precision.
 
 Kyber exposes systems for:
 
@@ -95,6 +95,22 @@ Events:Listen("EntityFactory:Create:SoldierEntityData", function(data)
 end)
 ```
 
+### Type Checking Example for Partitions
+
+The `instance` parameter passed to `ResourceManager:PartitionLoaded`
+is a wrapped `DataContainer`.
+
+You can inspect its type using `typeInfo`:
+
+```lua
+Events:Listen("ResourceManager:PartitionLoaded", function(instanceName, inst)
+    if inst.typeInfo.name ~= "LayerData" then
+        return
+    end
+
+    print("Loaded LayerData:", instanceName)
+end)
+```
 
 # Console API
 
@@ -192,21 +208,21 @@ player:GetWeapon()
 player:SetAbility(abilityId)
 ```
 
-### Team & Score
+### Team & Stats
 
 ```lua
 player:SetTeam(teamId)
-player:SetScore(score)
 player:SetKills(kills)
 player:SetAssists(assists)
 player:SetDeaths(deaths)
 ```
 
-### Battlepoints
+### Battlepoints & Score
 
 ```lua
 player:SetBattlepoints(amount)
 player:GiveBattlepoints(amount)
+player:SetScore(score)
 ```
 
 ### Health & Ammo
@@ -282,8 +298,121 @@ container:isKindOf("TypeName")
 
 Returns true if container inherits from type.
 
+## Dynamic Field Access
 
-# Socket API
+Fields on `DataContainer` objects are accessible directly via property access.
+
+```lua
+local value = container.someField
+container.someField = newValue
+```
+
+Field lookup includes inherited fields from superclasses.
+
+Example:
+
+```lua
+for _, object in pairs(inst.objects) do
+    print(object.typeInfo.name)
+    print(object.defaultValue)
+    print(object.realm)
+end
+```
+
+⚠ Writing complex value types requires matching type and may fail if not blittable.
+
+
+## Methods
+
+```lua
+container:isKindOf("TypeName")
+```
+
+Returns true if container inherits from type.
+
+# TypeInfo API
+
+`TypeInfo` represents runtime type metadata.
+
+Every wrapped object (DataContainer, value type, array element) exposes:
+
+```lua
+object.typeInfo
+```
+
+## Properties
+
+| Property        | Type   | Description                    |
+| --------------- | ------ | ------------------------------ |
+| `typeInfo.name` | string | Name of the exact runtime type |
+
+## Methods
+
+```lua
+typeInfo:isKindOf("TypeName")
+```
+
+Returns true if this type inherits from the specified type.
+
+
+## Type Checking Patterns
+
+There are two supported ways to check object types.
+
+### Exact Type Match
+
+```lua
+if inst.typeInfo.name == "LayerData" then
+    -- exact type only
+end
+```
+
+### Inheritance-Aware Check
+
+```lua
+if inst:isKindOf("LayerData") then
+    -- true for LayerData and subclasses
+end
+```
+
+Use:
+
+* `typeInfo.name` for strict equality
+* `:isKindOf()` when inheritance should be respected
+
+
+
+# FBArray Support
+
+Frostbite arrays are exposed to Lua.
+
+Arrays:
+
+* Support numeric indexing
+* Support `pairs()` iteration
+* Return fully wrapped objects
+
+Example:
+
+```lua
+for _, object in pairs(inst.objects) do
+    print(object.typeInfo.name)
+end
+```
+
+# Enum Support
+
+Frostbite enum types are exposed to Lua.
+
+Enum values can be used directly where numeric IDs are expected.
+
+Example:
+
+```lua
+player:SetTeam(TeamId.Light)
+```
+
+# Socket API (**likely not fully implemented yet**)
 
 Lua socket manager exposes networking functionality.
 
