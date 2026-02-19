@@ -173,6 +173,46 @@ Example:
 local weapon = ResourceManager:LookupDataContainer("Weapons/Blaster_E11")
 ```
 
+# Player Manager
+
+The `PlayerManager` allows the server to manage, create, and interact with `ServerPlayer` objects.
+
+## PlayerManager Methods
+
+
+| Method                         | Parameters        | Return Type             | Description                                                      |
+| ------------------------------ | ----------------- | ----------------------- | ---------------------------------------------------------------- |
+| `PlayerManager.GetPlayers()`   | —                 | `table of ServerPlayer` | Returns a table of all players currently connected to the server |
+| `PlayerManager.GetPlayer()`    | `playerName`      | `ServerPlayer`          | Returns a `ServerPlayer` object for the player with the specified `playerName` |
+| `PlayerManager.CreatePlayer()` | `playerName`      | `ServerPlayer`          | creates a new player with the specified` playerName`             |
+
+### Examples:
+
+`PlayerManager.GetPlayers()`
+
+```lua
+local players = PlayerManager.GetPlayers()
+for _, player in ipairs(players) do
+    print(player.name)  -- Print the name of each player
+end
+```
+
+`PlayerManager.GetPlayer(playerName)`
+
+```lua
+local player = PlayerManager.GetPlayer("PlayerName")
+if player then
+    print(player.name)  -- Print the player's name
+end
+```
+
+`PlayerManager.CreatePlayer(playerName)`
+
+```lua
+local newPlayer = PlayerManager.CreatePlayer("NewPlayer")
+print(newPlayer.name)  -- Prints "NewPlayer"
+```
+
 
 # ServerPlayer API
 
@@ -228,24 +268,24 @@ player:SetScore(score)
 ### Health & Ammo
 
 ```lua
-player:SetHealth(value)
-player:SetMaxHealth(value)
-player:SetAmmo(value)
+player:SetHealth(amount)
+player:SetMaxHealth(amount)
+player:SetAmmo(count)
 ```
 
 ### Customization & Unlocks
 
 ```lua
 player:SetCustomizationAsset(assetName)
-player:SetUnlock(unlockId)
+player:SetUnlock(assetGuid, grant [boolean])
 ```
 
 ### Player Control
 
 ```lua
-player:SetInputEnabled(boolean)
+player:SetInputEnabled(actionId, enabled [boolean])
 player:SetInvisible(boolean)
-player:Kick(reason)
+player:Kick(reason [string])
 ```
 
 ### Messaging
