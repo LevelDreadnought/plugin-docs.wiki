@@ -21,7 +21,7 @@ Kyber provides a global event system accessible from Lua.
 ## Listening to Events
 
 ```lua
-Events:Listen(eventName, function(...)
+EventManager.Listen(eventName, function(...)
     -- callback logic
 end)
 ```
@@ -29,7 +29,7 @@ end)
 ### Example
 
 ```lua
-Events:Listen("Server:Init", function()
+EventManager.Listen("Server:Init", function()
     print("Server initialized!")
 end)
 ```
@@ -39,7 +39,7 @@ end)
 Some events can be cancelled:
 
 ```lua
-Events:SetEventCancelled(true)
+EventManager.SetEventCancelled(true)
 ```
 
 This must be called inside an event listener.
@@ -72,12 +72,13 @@ Below is a list of events fired by the engine.
 
 ### Server Player Events
 
-| Event                      | Parameters        | Description                |
-| -------------------------- | ----------------- | -------------------------- |
-| `ServerPlayer:Joined`      | `player`          | A player joined the server |
-| `ServerPlayer:Disconnect`  | `player`          | A player disconnected      |
-| `ServerPlayer:Spawned`     | `player`          | A player spawned           |
-| `ServerPlayer:SendMessage` | `player, message` | Player sent a chat message |
+| Event                      | Parameters                          | Description                |
+| -------------------------- | ----------------------------------- | -------------------------- |
+| `ServerPlayer:Joined`      | `player`                            | A player joined the server |
+| `ServerPlayer:Disconnect`  | `player`                            | A player disconnected      |
+| `ServerPlayer:Spawned`     | `player`                            | A player spawned           |
+| `ServerPlayer:Killed`      | `victim`, `inflictor`, `weaponName` | A player is killed         |
+| `ServerPlayer:SendMessage` | `player, message`                   | Player sent a chat message |
 
 
 ### Resource & Entity Events
@@ -90,7 +91,7 @@ Below is a list of events fired by the engine.
 Example:
 
 ```lua
-Events:Listen("EntityFactory:Create:SoldierEntityData", function(data)
+EventManager.Listen("EntityFactory:Create:SoldierEntityData", function(data)
     print("Soldier entity created")
 end)
 ```
@@ -103,7 +104,7 @@ is a wrapped `DataContainer`.
 You can inspect its type using `typeInfo`:
 
 ```lua
-Events:Listen("ResourceManager:PartitionLoaded", function(instanceName, inst)
+EventManager.Listen("ResourceManager:PartitionLoaded", function(instanceName, inst)
     if inst.typeInfo.name ~= "LayerData" then
         return
     end
@@ -120,7 +121,7 @@ Kyber allows Lua plugins to register and execute both vanilla and Kyber console 
 ## Register a Console Command
 
 ```lua
-Console:Register(name, description, function(args)
+Console.Register(name, description, function(args)
     -- logic
 end)
 ```
@@ -128,7 +129,7 @@ end)
 ### Example
 
 ```lua
-Console:Register("hello", "Prints hello", function(args)
+Console.Register("hello", "Prints hello", function(args)
     print("Hello world!")
 end)
 ```
@@ -137,20 +138,20 @@ end)
 ## Execute a Console Command
 
 ```lua
-Console:Execute("command string")
+Console.Execute("command string")
 ```
 
 Example:
 
 ```lua
-Console:Execute("say Hello from Lua")
+Console.Execute("say Hello from Lua")
 ```
 
 
 ## Access Settings Object
 
 ```lua
-local settings = Console:GetSettings("GroupName")
+local settings = Console.GetSettings("GroupName")
 ```
 
 Returns a `DataContainer` representing the settings object.
@@ -162,7 +163,7 @@ Returns a `DataContainer` representing the settings object.
 ## Lookup DataContainer
 
 ```lua
-local container = ResourceManager:LookupDataContainer("BlueprintName")
+local container = ResourceManager.LookupDataContainer("BlueprintName")
 ```
 
 Returns a `DataContainer` or `nil`.
@@ -170,7 +171,7 @@ Returns a `DataContainer` or `nil`.
 Example:
 
 ```lua
-local weapon = ResourceManager:LookupDataContainer("Weapons/Blaster_E11")
+local weapon = ResourceManager.LookupDataContainer("Weapons/Blaster_E11")
 ```
 
 # Player Manager
@@ -410,7 +411,7 @@ end
 ### Inheritance-Aware Check
 
 ```lua
-if inst:isKindOf("LayerData") then
+if inst.typeInfo:isKindOf("LayerData") then
     -- true for LayerData and subclasses
 end
 ```
@@ -469,12 +470,12 @@ socket:Close()
 # Example Plugin
 
 ```lua
-Events:Listen("ServerPlayer:Joined", function(player)
+EventManager.Listen("ServerPlayer:Joined", function(player)
     print(player.name .. " joined the server")
     player:GiveBattlepoints(1000)
 end)
 
-Console:Register("givebp", "Give battlepoints", function(args)
+Console.Register("givebp", "Give battlepoints", function(args)
     local amount = tonumber(args[1]) or 100
     -- logic to fetch player
 end)
