@@ -282,6 +282,7 @@ Use:
 
 * `ServerPlayer:Joined`
 * `ServerPlayer:Disconnect`
+* `ServerPlayer:Killed`
 * `ServerPlayer:Spawned`
 * `ServerPlayer:SendMessage`
 
