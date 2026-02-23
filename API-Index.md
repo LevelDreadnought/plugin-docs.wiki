@@ -15,8 +15,8 @@ Global event manager.
 ### Methods
 
 ```lua
-Events:Listen(eventName, callback)
-Events:SetEventCancelled(boolean)
+EventManager.Listen(eventName, callback)
+EventManager.SetEventCancelled(boolean)
 ```
 
 Used for subscribing to engine and gameplay events.
@@ -30,9 +30,9 @@ Console command registration and execution.
 ### Methods
 
 ```lua
-Console:Register(name, description, callback)
-Console:Execute(commandString)
-Console:GetSettings(groupName)
+Console.Register(name, description, callback)
+Console.Execute(commandString)
+Console.GetSettings(groupName)
 ```
 
 
