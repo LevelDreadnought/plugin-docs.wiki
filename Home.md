@@ -360,8 +360,6 @@ for _, object in pairs(inst.objects) do
 end
 ```
 
-⚠ Writing complex value types requires matching type and may fail if not blittable.
-
 
 ## Methods
 
