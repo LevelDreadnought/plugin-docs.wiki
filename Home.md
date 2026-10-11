@@ -1,4 +1,10 @@
-# Kyber Plugin Lua Scripting Guide & API Reference
+# Kyber Plugin Lua Scripting Guide & API Reference (Outdated)
+
+These api docs are now **outdated** with the latest kyber update.
+
+See the official lua api docs at https://feat-plugins-api.kyberdocs.pages.dev/g/pluginref
+
+---
 
 This page documents the Lua API exposed to Kyber plugins. Not every feature listed here may be fully implemented yet, and many of them require running the latest ver/beta10 `Kyber.dll` module. This guide is still a **work in progress** and will be updated frequently to give more examples and increase precision.
 
